@@ -45,5 +45,17 @@ def test_parallel_telemetry_latest_status():
             assert f2.result().status_code == 200
 
         status = client.get("/intersections/INT-SHARED/status").json()
-        # Race assumption
-        assert status["green_lane"] == "W"
+        # The final writer depends on scheduling; accept either result.
+        assert status["green_lane"] in {"N", "W"}
+
+
+def test_all_zeros_telemetry_congestion_ratio_zero():
+    with TestClient(app) as client:
+        res = client.post(
+            "/intersections/INT-ZERO/telemetry",
+            json={"north": 0, "south": 0, "east": 0, "west": 0},
+        )
+        assert res.status_code == 200
+        data = res.json()
+        assert data["congestion_ratio"] == 0.0
+
