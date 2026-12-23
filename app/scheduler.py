@@ -31,7 +31,10 @@ def compute_signal_plan(lanes: dict[str, int], emergency_lane: Optional[str] = N
     timer_seconds = min(90, max(15, 10 + winning_cars * 2))
 
     total_cars = sum(lanes.values())
-    congestion_ratio = round(winning_cars / total_cars, 3)
+    if total_cars == 0:
+        congestion_ratio = 0.0
+    else:
+        congestion_ratio = round(winning_cars / total_cars, 3)
 
     return {
         "green_lane": best_lane,

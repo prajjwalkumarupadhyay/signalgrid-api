@@ -45,5 +45,5 @@ def test_parallel_telemetry_latest_status():
             assert f2.result().status_code == 200
 
         status = client.get("/intersections/INT-SHARED/status").json()
-        # Race assumption
-        assert status["green_lane"] == "W"
+        # The last request to commit wins; either N (north payload) or W (west payload)
+        assert status["green_lane"] in {"N", "W"}
